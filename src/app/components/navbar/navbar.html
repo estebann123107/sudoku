@@ -1,0 +1,36 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <button
+      type="button"
+      class="brand"
+      aria-label="Sudoku - Ir al inicio"
+      (click)="onBrandClick()"
+    >
+      <span class="brand-mark" aria-hidden="true">9</span>
+      <span class="text-brand">Sudoku</span>
+    </button>
+
+    <nav class="topbar-nav" aria-label="Navegación principal">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="topbar-nav-link"
+          [class.is-active]="activeSection() === item.id"
+          [attr.aria-current]="activeSection() === item.id ? 'page' : null"
+          (click)="selectSection(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="badge-lang"
+      [attr.aria-label]="'Cambiar idioma, actual ' + language()"
+      (click)="toggleLanguage()"
+    >
+      {{ language() }}
+    </button>
+  </div>
+</header>

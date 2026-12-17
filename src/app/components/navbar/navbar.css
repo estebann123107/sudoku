@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.brand-mark,
+.text-brand {
+  line-height: 1;
+}
+
+.topbar-nav-link {
+  line-height: normal;
+  white-space: nowrap;
+}
