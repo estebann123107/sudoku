@@ -1,0 +1,73 @@
+<section class="home-layout" aria-labelledby="start-game-heading">
+  <div class="home-selection">
+    <p class="text-eyebrow">{{ dailyChallengeLabel() }}</p>
+
+    <h1 id="start-game-heading" class="text-hero">
+      Piensa con calma.<br />Completa el tablero.
+    </h1>
+
+    <p class="text-lead">
+      Elige una dificultad y llena cada fila, columna y caja con los números del 1 al 9.
+    </p>
+
+    <div
+      class="difficulty-list"
+      role="radiogroup"
+      aria-label="Seleccionar dificultad de la partida"
+    >
+      @for (option of difficulties; track option.id) {
+        <button
+          type="button"
+          role="radio"
+          class="difficulty-option"
+          [class.is-selected]="selectedDifficulty() === option.id"
+          [attr.aria-checked]="selectedDifficulty() === option.id"
+          (click)="selectDifficulty(option.id)"
+        >
+          <span class="difficulty-option__title">{{ option.label }}</span>
+          <span class="difficulty-option__meta">{{ option.metaLabel }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="home-actions">
+      <button
+        type="button"
+        class="btn btn-primary btn--block"
+        (click)="onStartNewGame()"
+      >
+        Jugar partida
+      </button>
+
+      @if (savedGame()) {
+        <button
+          type="button"
+          class="btn btn-secondary btn--block"
+          (click)="onContinueGame()"
+        >
+          {{ continueButtonLabel() }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="sudoku-board sudoku-board--preview" aria-hidden="true">
+    @for (box of previewBoxes; track $index) {
+      <div class="sudoku-box">
+        @for (cell of box; track cell.id) {
+          <div [class]="cellClasses(cell)">
+            @if (cell.state === 'notes') {
+              <div class="sudoku-notes-grid">
+                @for (digit of noteDigits; track digit) {
+                  <span>{{ hasNote(cell, digit) ? digit : '' }}</span>
+                }
+              </div>
+            } @else if (cell.value !== null) {
+              {{ cell.value }}
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

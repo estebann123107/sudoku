@@ -2,6 +2,12 @@
   <app-navbar [(activeSection)]="activeSection" [(language)]="language" />
 
   <main class="page-content">
+    @if (activeSection() === 'jugar') {
+      <app-start-game
+        (newGame)="onGameReady($event)"
+        (continueGame)="onGameReady($event)"
+      />
+    }
     <router-outlet />
   </main>
 </div>
