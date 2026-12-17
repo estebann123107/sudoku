@@ -10,8 +10,34 @@
   width: 100%;
 }
 
-@media (max-width: 991px) {
+.sudoku-board--preview {
+  width: min(
+    100%,
+    39vw,
+    var(--board-size-preview),
+    calc(100dvh - var(--topbar-height) - var(--space-12))
+  );
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
   .sudoku-board--preview {
-    display: none;
+    width: min(100%, var(--board-size-preview));
+  }
+}
+
+@media (max-width: 767px) {
+  .sudoku-board--preview {
+    width: min(100%, var(--board-size-mobile));
+  }
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .home-selection,
+  .home-actions {
+    gap: var(--space-3);
+  }
+
+  .difficulty-option {
+    padding: var(--space-3) var(--space-5);
   }
 }

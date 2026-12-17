@@ -57,7 +57,7 @@ Ventajas:
 
 | Rango | Comportamiento principal |
 | --- | --- |
-| `>= 1160px` | Layout completo de escritorio (`gap: 120px` en inicio, 3 columnas con `gap: 48px` en partida). |
-| `992px – 1159px` | Reducción de gaps horizontales (`48px` en inicio, `24px` en partida) manteniendo disposición horizontal. |
-| `<= 991px` | Apilado vertical (`.home-layout` y `.game-layout` pasan a `flex-direction: column`), panel de métricas expandido al ancho del tablero. |
+| `>= 1160px` | Layout completo de escritorio (`gap` fluido hasta `120px` en inicio, 3 columnas con `gap: 48px` en partida). |
+| `901px – 1159px` | Reducción gradual de gaps y escalado proporcional del tablero (`min(100%, 39vw, 522px, 100dvh - 120px)`) para que entre completo sin cortes. |
+| `<= 900px` | Apilado vertical (`.home-layout` y `.game-layout` pasan a `flex-direction: column`), panel de métricas expandido al ancho del tablero. |
 | `<= 767px` | Activación de variantes móviles de `04 · Partida móvil`: tablero fluido (`<= 378px`), herramientas de `60px` de alto, teclado numérico en 1 fila de 9 teclas sin subtexto `"quedan N"`, barra superior compacta. |
