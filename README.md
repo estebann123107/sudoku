@@ -2,6 +2,17 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.4.
 
+## Diseño y Estilos Globales
+
+La especificación visual y los estilos globales están basados en el diseño de Figma (**Sudoku Web - Interfaz**):
+
+- [Documentación del Sistema de Diseño](docs/README.md)
+  - [Tokens de Diseño](docs/design-tokens.md)
+  - [Componentes y Estados](docs/components-and-states.md)
+  - [Pantallas y Diseño Responsivo](docs/screens-and-responsive.md)
+  - [Guía de Estilos Globales](docs/global-styles-guide.md)
+- Punto de entrada de estilos: [`src/styles.css`](src/styles.css) (importa los módulos en `src/styles/`).
+
 ## Development server
 
 To start a local development server, run:

@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Tablero de Sudoku, Celdas (8 Estados), Herramientas y Teclado Numérico
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Arquitectura del Tablero 9×9 (Cajas 3×3 sin doble borde)
+   - El contenedor exterior usa fondo --color-linea-fuerte con padding y gap de 3px.
+   - Cada Caja 3×3 usa fondo --color-linea con gap de 1px entre celdas.
+   -------------------------------------------------------------------------- */
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--board-outer-gap);
+  padding: var(--board-outer-gap);
+  background-color: var(--color-linea-fuerte);
+  border-radius: var(--radius-md);
+  width: var(--board-size-desktop);
+  height: var(--board-size-desktop);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.sudoku-board--preview {
+  width: var(--board-size-preview);
+  height: var(--board-size-preview);
+}
+
+.sudoku-board--preview .sudoku-cell {
+  font-size: var(--text-cell-preview);
+}
+
+.sudoku-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--board-cell-gap);
+  background-color: var(--color-linea);
+}
+
+/* --------------------------------------------------------------------------
+   Celda y sus 8 Estados de Figma (Celda)
+   1. Dada         (estado por defecto)
+   2. Usuario      (número ingresado por jugador)
+   3. Vacía        (sin valor)
+   4. Seleccionada (celda activa)
+   5. Relacionada  (misma fila, columna o caja 3×3)
+   6. Igual        (mismo número que la celda seleccionada)
+   7. Error        (conflicto o valor incorrecto)
+   8. Notas        (candidatos en grilla 3×3)
+   -------------------------------------------------------------------------- */
+.sudoku-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: var(--font-display);
+  font-size: var(--text-cell);
+  font-weight: var(--font-weight-bold);
+  line-height: normal;
+  text-align: center;
+  transition: background-color var(--transition-fast);
+}
+
+.sudoku-cell--given {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-weight: var(--font-weight-bold);
+}
+
+.sudoku-cell--user {
+  background-color: var(--color-superficie);
+  color: var(--color-primario);
+  font-weight: var(--font-weight-medium);
+}
+
+.sudoku-cell--empty {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-weight: var(--font-weight-medium);
+}
+
+.sudoku-cell--related {
+  background-color: var(--color-relacionada);
+}
+
+.sudoku-cell--same {
+  background-color: var(--color-igual);
+}
+
+.sudoku-cell--selected {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-weight: var(--font-weight-bold);
+}
+
+.sudoku-cell--error {
+  background-color: var(--color-error-suave);
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+.sudoku-cell--notes {
+  background-color: var(--color-superficie);
+  padding: 4px;
+}
+
+.sudoku-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  color: var(--color-suave);
+}
+
+/* --------------------------------------------------------------------------
+   Panel de Controles (Herramientas + Teclado Numérico + Nueva Partida)
+   -------------------------------------------------------------------------- */
+.game-controls {
+  width: var(--controls-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.tools-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.tool-btn {
+  height: 72px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-superficie);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--color-suave);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: normal;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.tool-btn:hover:not(:disabled) {
+  background-color: var(--color-relacionada);
+}
+
+.tool-btn--active {
+  background-color: var(--color-primario-suave);
+  border: var(--border-active);
+}
+
+.tool-btn__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Teclado numérico 3×3 en desktop */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.numpad-key {
+  height: 80px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-superficie);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: normal;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.numpad-key:hover:not(:disabled) {
+  background-color: var(--color-relacionada);
+  border-color: var(--color-igual);
+}
+
+.numpad-key:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.numpad-key__number {
+  font-family: var(--font-display);
+  font-size: var(--text-keypad);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primario);
+}
+
+.numpad-key__remaining {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-suave);
+}
+
+/* --------------------------------------------------------------------------
+   Adaptación Responsiva (04 · Partida móvil — 390px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .sudoku-board,
+  .sudoku-board--preview {
+    width: min(100%, var(--board-size-mobile));
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .sudoku-cell,
+  .sudoku-board--preview .sudoku-cell {
+    font-size: var(--text-lg); /* 20px en móvil */
+  }
+
+  .sudoku-notes-grid {
+    font-size: 0.5rem; /* 8px en móvil */
+  }
+
+  .game-controls {
+    width: 100%;
+    max-width: var(--board-size-mobile);
+  }
+
+  .tools-row {
+    gap: 18px;
+  }
+
+  .tool-btn {
+    height: 60px;
+    border-radius: var(--radius-md);
+    border-color: transparent;
+  }
+
+  .tool-btn--active {
+    border-color: transparent;
+  }
+
+  /* Teclado en fila de 9 teclas en móvil */
+  .numpad {
+    grid-template-columns: repeat(9, 1fr);
+    gap: var(--space-1);
+  }
+
+  .numpad-key {
+    height: 56px;
+    border-radius: var(--radius-sm);
+  }
+
+  .numpad-key__number {
+    font-size: var(--text-cell-preview); /* 26px en móvil */
+  }
+
+  .numpad-key__remaining {
+    display: none;
+  }
+}

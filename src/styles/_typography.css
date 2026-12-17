@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Tipografía Semántica y Clases de Texto
+   ========================================================================== */
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-base-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  color: var(--color-primario);
+}
+
+.text-hero {
+  font-family: var(--font-sans);
+  font-size: var(--text-hero);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--color-texto);
+}
+
+.text-lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.35;
+  color: var(--color-suave);
+}
+
+.text-modal-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-cell);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--color-texto);
+}
+
+.text-modal-subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-base-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  color: var(--color-suave);
+}
+
+.text-brand {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: normal;
+  color: var(--color-texto);
+}
+
+.text-nav {
+  font-family: var(--font-sans);
+  font-size: var(--text-base-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: normal;
+  color: var(--color-suave);
+}
+
+.text-nav--active {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primario);
+}
+
+.text-stat-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-stat-label);
+  font-weight: var(--font-weight-medium);
+  line-height: normal;
+  color: var(--color-suave);
+}
+
+.text-stat-value {
+  font-family: var(--font-display);
+  font-size: var(--text-stat-value);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto);
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: normal;
+  color: var(--color-suave);
+}
+
+@media (max-width: 767px) {
+  .text-hero {
+    font-size: 2rem; /* 32px en viewports compactos */
+  }
+}

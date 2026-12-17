@@ -1,0 +1,412 @@
+/* ==========================================================================
+   Superficies, Barra Superior, Botones, Tarjetas y Modales
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Shell de Aplicación y Barra Superior (72px desktop / compacta en móvil)
+   -------------------------------------------------------------------------- */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-fondo);
+}
+
+.topbar {
+  width: 100%;
+  height: var(--topbar-height);
+  background-color: var(--color-superficie);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: var(--z-topbar);
+}
+
+.topbar-inner {
+  width: 100%;
+  max-width: var(--container-max-width);
+  height: 100%;
+  padding: var(--space-4) var(--space-12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.topbar-nav-link {
+  font-family: var(--font-sans);
+  font-size: var(--text-base-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-suave);
+  transition: color var(--transition-fast);
+}
+
+.topbar-nav-link:hover {
+  color: var(--color-texto);
+}
+
+.topbar-nav-link.is-active {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primario);
+}
+
+.badge-lang {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.badge-lang:hover {
+  background-color: var(--color-igual);
+}
+
+/* --------------------------------------------------------------------------
+   Contenedores de Página (01 · Inicio y 02 · Partida)
+   -------------------------------------------------------------------------- */
+.page-content {
+  width: 100%;
+  max-width: var(--container-max-width);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+}
+
+.home-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-30);
+}
+
+.home-selection {
+  width: 100%;
+  max-width: var(--home-selection-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.game-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+/* --------------------------------------------------------------------------
+   Botones (Botón/Primario, Botón/Secundario, Pausa)
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--btn-height);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border: var(--border-thin);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-relacionada);
+  border-color: var(--color-igual);
+}
+
+.btn-pause {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-pause:hover:not(:disabled) {
+  background-color: var(--color-igual);
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de Dificultad (01 · Inicio)
+   -------------------------------------------------------------------------- */
+.difficulty-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  width: 100%;
+}
+
+.difficulty-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-superficie);
+  border: var(--border-thin);
+  text-align: left;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.difficulty-option:hover:not(.is-selected) {
+  background-color: var(--color-relacionada);
+}
+
+.difficulty-option__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-texto);
+}
+
+.difficulty-option__meta {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-suave);
+}
+
+.difficulty-option.is-selected {
+  background-color: var(--color-primario-suave);
+  border: var(--border-active);
+}
+
+.difficulty-option.is-selected .difficulty-option__title {
+  color: var(--color-primario);
+}
+
+/* --------------------------------------------------------------------------
+   Panel de Partida y Barra de Progreso (02 · Partida / 04 · Móvil)
+   -------------------------------------------------------------------------- */
+.surface-card {
+  background-color: var(--color-superficie);
+  border: var(--border-thin);
+  border-radius: var(--radius-2xl);
+}
+
+.stat-panel {
+  width: var(--panel-game-width);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.stat-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-primario-suave);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-primario);
+  transition: width var(--transition-normal);
+}
+
+.stat-bar-mobile {
+  width: 100%;
+  max-width: 374px;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-superficie);
+  border: var(--border-thin);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   Modal de Victoria y Backdrop (03 · Victoria)
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: var(--z-overlay);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: var(--modal-width);
+  background-color: var(--color-superficie);
+  border: var(--border-thin);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  position: relative;
+  z-index: var(--z-modal);
+}
+
+.badge-trophy {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.victory-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-10);
+  padding: var(--space-2) 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (< 1160px y < 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1159px) {
+  .home-layout {
+    gap: var(--space-12);
+  }
+
+  .game-layout {
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 991px) {
+  .home-layout,
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .stat-panel {
+    width: 100%;
+    max-width: var(--board-size-desktop);
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    height: auto;
+    background-color: transparent;
+  }
+
+  .topbar-inner {
+    padding: var(--space-5) var(--space-2) 0;
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+
+  .btn-pause {
+    width: 40px;
+    height: 40px;
+  }
+
+  .page-content {
+    padding: var(--space-4) var(--space-2);
+    align-items: flex-start;
+  }
+
+  .victory-summary {
+    gap: var(--space-6);
+  }
+}

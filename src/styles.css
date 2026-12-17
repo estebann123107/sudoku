@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Estilos Globales — Sudoku Web
+   Punto de entrada configurado en angular.json ("styles": ["src/styles.css"])
+   ========================================================================== */
+
+@import './styles/_tokens.css';
+@import './styles/_reset.css';
+@import './styles/_typography.css';
+@import './styles/_surfaces.css';
+@import './styles/_sudoku.css';
