@@ -21,4 +21,8 @@
   @if (isSignUpOpen()) {
     <app-sign-up-dialog (close)="isSignUpOpen.set(false)" />
   }
+
+  @if (isSignInOpen()) {
+    <app-sign-in-dialog (close)="isSignInOpen.set(false)" />
+  }
 </div>

@@ -5,11 +5,12 @@ import { Navbar, type AccountAction, type NavSection } from './components/navbar
 import { StartGame } from './components/start-game/start-game';
 import { HowToPlay } from './components/how-to-play/how-to-play';
 import { SignUpDialog } from './components/sign-up-dialog/sign-up-dialog';
+import { SignInDialog } from './components/sign-in-dialog/sign-in-dialog';
 import type { SavedGameSession } from './models/sudoku.models';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, StartGame, GameView, HowToPlay, SignUpDialog],
+  imports: [RouterOutlet, Navbar, StartGame, GameView, HowToPlay, SignUpDialog, SignInDialog],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +20,7 @@ export class App {
   protected readonly activeSection = signal<NavSection>('jugar');
   protected readonly currentSession = signal<SavedGameSession | null>(null);
   protected readonly isSignUpOpen = signal(false);
+  protected readonly isSignInOpen = signal(false);
 
   protected onGameReady(session: SavedGameSession): void {
     this.currentSession.set(session);
@@ -31,6 +33,8 @@ export class App {
   protected onAccountAction(action: AccountAction): void {
     if (action === 'register') {
       this.isSignUpOpen.set(true);
+    } else {
+      this.isSignInOpen.set(true);
     }
   }
 }

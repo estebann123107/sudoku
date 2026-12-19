@@ -40,6 +40,21 @@ describe('App', () => {
     expect(compiled.querySelector('#signup-email')).toBeTruthy();
   });
 
+  it('should open the sign-in form from the account menu', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLButtonElement>('.account-trigger')?.click();
+    await fixture.whenStable();
+    compiled.querySelector<HTMLButtonElement>('[role="menuitem"]:first-child')?.click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-sign-in-dialog [role="dialog"]')).toBeTruthy();
+    expect(compiled.querySelector('#signin-email')).toBeTruthy();
+    expect(compiled.querySelector('#signin-password')).toBeTruthy();
+  });
+
   it('should enter the game view after selecting difficulty and clicking "Jugar partida", and return on "Nueva partida"', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

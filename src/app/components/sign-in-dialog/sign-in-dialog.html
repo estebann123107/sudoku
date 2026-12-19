@@ -1,0 +1,81 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <section
+    class="modal-card auth-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="signin-heading"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      type="button"
+      class="auth-close"
+      aria-label="Cerrar inicio de sesión"
+      (click)="close.emit()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+
+    <div class="auth-heading">
+      <span class="auth-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h12v-2a5 5 0 0 1 2.12-4.1A13 13 0 0 0 12 14Zm8-1-4 4 1.4 1.4 1.6-1.6V23h2v-6.2l1.6 1.6L24 17l-4-4Z"
+          />
+        </svg>
+      </span>
+      <h1 id="signin-heading" class="text-modal-title">Iniciar sesión</h1>
+      <p class="text-modal-subtitle">Vuelve a tu cuenta para continuar jugando.</p>
+    </div>
+
+    @if (successMessage()) {
+      <div class="auth-message auth-message--success" role="status">
+        <p>{{ successMessage() }}</p>
+        <button type="button" class="btn btn-primary btn--block" (click)="close.emit()">
+          Continuar
+        </button>
+      </div>
+    } @else {
+      <form class="auth-form" #signinForm="ngForm" (ngSubmit)="signIn()">
+        <label for="signin-email">Correo electrónico</label>
+        <input
+          id="signin-email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          placeholder="tu@correo.com"
+          required
+          [(ngModel)]="email"
+          (ngModelChange)="clearMessages()"
+        />
+
+        <label for="signin-password">Contraseña</label>
+        <input
+          id="signin-password"
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          placeholder="Tu contraseña"
+          required
+          [(ngModel)]="password"
+          (ngModelChange)="clearMessages()"
+        />
+
+        @if (errorMessage()) {
+          <p class="auth-message auth-message--error" role="alert">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          class="btn btn-primary btn--block"
+          [disabled]="isSubmitting() || signinForm.invalid"
+        >
+          {{ isSubmitting() ? 'Iniciando sesión…' : 'Iniciar sesión' }}
+        </button>
+      </form>
+    }
+  </section>
+</div>

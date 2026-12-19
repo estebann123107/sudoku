@@ -1,38 +1,38 @@
 <div class="modal-backdrop" (click)="close.emit()">
   <section
-    class="modal-card signup-card"
+    class="modal-card auth-card"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="signup-heading"
+    aria-labelledby="auth-heading"
     (click)="$event.stopPropagation()"
   >
-    <button type="button" class="signup-close" aria-label="Cerrar registro" (click)="close.emit()">
+    <button type="button" class="auth-close" aria-label="Cerrar registro" (click)="close.emit()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="m6 6 12 12M18 6 6 18" />
       </svg>
     </button>
 
-    <div class="signup-heading">
-      <span class="signup-icon" aria-hidden="true">
+    <div class="auth-heading">
+      <span class="auth-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <path
             d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h12.2a5.8 5.8 0 0 1-.2-1.5c0-1.74.77-3.3 1.99-4.36A13 13 0 0 0 12 14Zm7 0v3h-3v2h3v3h2v-3h3v-2h-3v-3h-2Z"
           />
         </svg>
       </span>
-      <h1 id="signup-heading" class="text-modal-title">Crear cuenta</h1>
+      <h1 id="auth-heading" class="text-modal-title">Crear cuenta</h1>
       <p class="text-modal-subtitle">Regístrate para guardar tu progreso.</p>
     </div>
 
     @if (successMessage()) {
-      <div class="signup-message signup-message--success" role="status">
+      <div class="auth-message auth-message--success" role="status">
         <p>{{ successMessage() }}</p>
         <button type="button" class="btn btn-primary btn--block" (click)="close.emit()">
           Listo
         </button>
       </div>
     } @else {
-      <form class="signup-form" #signupForm="ngForm" (ngSubmit)="register()">
+      <form class="auth-form" #signupForm="ngForm" (ngSubmit)="register()">
         <label for="signup-email">Correo electrónico</label>
         <input
           id="signup-email"
@@ -72,7 +72,7 @@
         />
 
         @if (errorMessage()) {
-          <p class="signup-message signup-message--error" role="alert">
+          <p class="auth-message auth-message--error" role="alert">
             {{ errorMessage() }}
           </p>
         }
