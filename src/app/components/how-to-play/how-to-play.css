@@ -81,6 +81,7 @@
   padding: 6px;
   background: var(--color-linea-fuerte);
   border-radius: var(--radius-md);
+  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;

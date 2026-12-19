@@ -40,16 +40,16 @@ El archivo de Figma define 4 pantallas principales sobre la página `Sudoku Web`
 
 ## 3. Arquitectura de la grilla del tablero (sin doble borde)
 
-En lugar de aplicar bordes CSS individuales a cada celda (lo que genera bordes duplicados de `2px` o solapamientos complejos en las esquinas de las cajas 3×3), los estilos globales replican exactamente la técnica de Figma basada en **CSS Grid + `background` + `gap`**:
+En lugar de aplicar bordes CSS individuales a cada celda (lo que genera bordes duplicados de `2px` o solapamientos complejos en las esquinas de las cajas 3×3), los estilos globales combinan un borde exterior explícito con **CSS Grid + `background` + `gap`**:
 
 ```text
-.sudoku-board (background: --color-linea-fuerte, padding: 3px, gap: 3px, 3×3)
+.sudoku-board (border: 3px solid --color-linea-fuerte, gap: 3px, 3×3)
   └── .sudoku-box (background: --color-linea, gap: 1px, 3×3)
         └── .sudoku-cell (background: --color-superficie | estado)
 ```
 
 Ventajas:
-- El borde exterior y los divisores entre cajas 3×3 miden exactamente `3px` (`--color-linea-fuerte`).
+- El borde exterior explícito mantiene una línea continua en las esquinas redondeadas; los divisores entre cajas 3×3 miden exactamente `3px` (`--color-linea-fuerte`).
 - Los divisores internos entre celdas miden exactamente `1px` (`--color-linea`).
 - Al escalar responsivamente en móvil (`width: min(100%, 378px); aspect-ratio: 1 / 1;`), todas las celdas mantienen proporción cuadrada `1:1` sin desbordes ni desalineaciones.
 

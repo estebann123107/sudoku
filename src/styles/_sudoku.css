@@ -4,7 +4,7 @@
 
 /* --------------------------------------------------------------------------
    Arquitectura del Tablero 9×9 (Cajas 3×3 sin doble borde)
-   - El contenedor exterior usa fondo --color-linea-fuerte con padding y gap de 3px.
+   - El contenedor usa borde exterior y gap de 3px en --color-linea-fuerte.
    - Cada Caja 3×3 usa fondo --color-linea con gap de 1px entre celdas.
    -------------------------------------------------------------------------- */
 .sudoku-board {
@@ -12,9 +12,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: var(--board-outer-gap);
-  padding: var(--board-outer-gap);
+  padding: 0;
+  border: var(--board-outer-gap) solid var(--color-linea-fuerte);
   background-color: var(--color-linea-fuerte);
   border-radius: var(--radius-md);
+  overflow: hidden;
   width: min(100%, var(--board-size-desktop), calc(100dvh - var(--topbar-height) - var(--space-12)));
   height: auto;
   aspect-ratio: 1 / 1;

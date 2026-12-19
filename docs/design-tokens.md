@@ -64,7 +64,7 @@ El sistema tipográfico combina dos familias cargadas en [src/index.html](../src
 - **Bordes**:
   - `--border-thin`: `1px solid var(--color-linea)` para tarjetas, botones secundarios y teclas.
   - `--border-active`: `1px solid var(--color-primario)` para tarjetas/herramientas seleccionadas en escritorio.
-  - `--board-outer-gap`: `3px` con fondo `--color-linea-fuerte` para el contorno y separación entre cajas 3×3.
+  - `--board-outer-gap`: `3px` para el borde exterior y la separación entre cajas 3×3, en `--color-linea-fuerte`.
   - `--board-cell-gap`: `1px` con fondo `--color-linea` para la separación interna entre celdas.
 - **Capas (`z-index`)**:
   - `--z-base: 1`
