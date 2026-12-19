@@ -2,6 +2,7 @@
   <app-navbar
     [(activeSection)]="activeSection"
     (brandClick)="onBackToStart()"
+    (accountAction)="onAccountAction($event)"
   />
 
   <main class="page-content">
@@ -9,14 +10,15 @@
       @if (currentSession(); as session) {
         <app-game-view [session]="session" (backToStart)="onBackToStart()" />
       } @else {
-        <app-start-game
-          (newGame)="onGameReady($event)"
-          (continueGame)="onGameReady($event)"
-        />
+        <app-start-game (newGame)="onGameReady($event)" (continueGame)="onGameReady($event)" />
       }
-      } @else if (activeSection() === 'como-jugar') {
-        <app-how-to-play />
+    } @else if (activeSection() === 'como-jugar') {
+      <app-how-to-play />
     }
     <router-outlet />
   </main>
+
+  @if (isSignUpOpen()) {
+    <app-sign-up-dialog (close)="isSignUpOpen.set(false)" />
+  }
 </div>

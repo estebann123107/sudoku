@@ -8,16 +8,16 @@ Especificación de los componentes reutilizables y sus variantes extraídas del 
 
 Componente maestro de `62×62px` en partida de escritorio (`56×56px` en preview de inicio, `40×40px` en partida móvil). Cuenta con **8 variantes de estado**:
 
-| Estado Figma | Node ID | Clase CSS | Fondo | Color de texto | Tipografía / Peso |
-| --- | --- | --- | --- | --- | --- |
-| `Estado=Dada` | `2:16` | `.sudoku-cell--given` | `--color-superficie` (`#ffffff`) | `--color-texto` (`#1f3029`) | `Space Grotesk`, `700` (Bold) |
-| `Estado=Usuario` | `2:18` | `.sudoku-cell--user` | `--color-superficie` (`#ffffff`) | `--color-primario` (`#2f7d5b`) | `Space Grotesk`, `500` (Medium) |
-| `Estado=Vacía` | `2:20` | `.sudoku-cell--empty` | `--color-superficie` (`#ffffff`) | `--color-texto` (`#1f3029`) | `Space Grotesk`, `500` (Medium) |
-| `Estado=Seleccionada` | `2:22` | `.sudoku-cell--selected` | `--color-primario` (`#2f7d5b`) | `--color-blanco` (`#ffffff`) | `Space Grotesk`, `700` (Bold) |
-| `Estado=Relacionada` | `2:24` | `.sudoku-cell--related` | `--color-relacionada` (`#fdedf2`) | `--color-texto` (`#1f3029`)* | `Space Grotesk`, `700` / `500`* |
-| `Estado=Igual` | `2:26` | `.sudoku-cell--same` | `--color-igual` (`#f8cedc`) | `--color-texto` (`#1f3029`)* | `Space Grotesk`, `700` / `500`* |
-| `Estado=Error` | `2:28` | `.sudoku-cell--error` | `--color-error-suave` (`#ffc4bc`) | `--color-error` (`#a8121f`) | `Space Grotesk`, `700` (Bold) |
-| `Estado=Notas` | `2:30` | `.sudoku-cell--notes` | `--color-superficie` (`#ffffff`) | `--color-suave` (`#5e6e66`) | `Inter`, `500` (Medium), `11px` (desktop) / `8px` (móvil) |
+| Estado Figma          | Node ID | Clase CSS                | Fondo                             | Color de texto                 | Tipografía / Peso                                         |
+| --------------------- | ------- | ------------------------ | --------------------------------- | ------------------------------ | --------------------------------------------------------- |
+| `Estado=Dada`         | `2:16`  | `.sudoku-cell--given`    | `--color-superficie` (`#ffffff`)  | `--color-texto` (`#1f3029`)    | `Space Grotesk`, `700` (Bold)                             |
+| `Estado=Usuario`      | `2:18`  | `.sudoku-cell--user`     | `--color-superficie` (`#ffffff`)  | `--color-primario` (`#2f7d5b`) | `Space Grotesk`, `500` (Medium)                           |
+| `Estado=Vacía`        | `2:20`  | `.sudoku-cell--empty`    | `--color-superficie` (`#ffffff`)  | `--color-texto` (`#1f3029`)    | `Space Grotesk`, `500` (Medium)                           |
+| `Estado=Seleccionada` | `2:22`  | `.sudoku-cell--selected` | `--color-primario` (`#2f7d5b`)    | `--color-blanco` (`#ffffff`)   | `Space Grotesk`, `700` (Bold)                             |
+| `Estado=Relacionada`  | `2:24`  | `.sudoku-cell--related`  | `--color-relacionada` (`#fdedf2`) | `--color-texto` (`#1f3029`)*   | `Space Grotesk`, `700` / `500`*                           |
+| `Estado=Igual`        | `2:26`  | `.sudoku-cell--same`     | `--color-igual` (`#f8cedc`)       | `--color-texto` (`#1f3029`)*   | `Space Grotesk`, `700` / `500`*                           |
+| `Estado=Error`        | `2:28`  | `.sudoku-cell--error`    | `--color-error-suave` (`#ffc4bc`) | `--color-error` (`#a8121f`)    | `Space Grotesk`, `700` (Bold)                             |
+| `Estado=Notas`        | `2:30`  | `.sudoku-cell--notes`    | `--color-superficie` (`#ffffff`)  | `--color-suave` (`#5e6e66`)    | `Inter`, `500` (Medium), `11px` (desktop) / `8px` (móvil) |
 
 > **Nota sobre precedencia de color en celdas:** cuando una celda es ingresada por el usuario (`--color-primario`) y al mismo tiempo está en fila/columna/caja relacionada (`.sudoku-cell--related`), conserva el fondo `--color-relacionada` con el texto en `--color-primario` (ejemplo visible en la celda `F5C2` = `2` en la pantalla `02 · Partida`). Si se combinan clases, `.sudoku-cell--selected` y `.sudoku-cell--error` tienen prioridad visual sobre `--related` y `--same`.
 
@@ -25,11 +25,11 @@ Componente maestro de `62×62px` en partida de escritorio (`56×56px` en preview
 
 ## 2. Botones (`Botón/Primario` y `Botón/Secundario`)
 
-| Componente | Node ID | Clases CSS | Medidas base | Estilo |
-| --- | --- | --- | --- | --- |
-| `Botón/Primario` | `2:33` | `.btn .btn-primary` | `h: 52px`, `w: 240px` (o `.btn--block`) | Fondo `--color-primario`, texto `--color-blanco`, `Inter` `16px` `600`, `border-radius: 14px` |
-| `Botón/Secundario` | `2:35` | `.btn .btn-secondary` | `h: 52px`, `w: 240px` (o `.btn--block`) | Fondo `--color-superficie`, borde `1px solid --color-linea`, texto `--color-texto`, `Inter` `16px` `600`, `border-radius: 14px` |
-| `Pausa` | `2:293` / `2:793` | `.btn-pause` | `44×44px` (desktop) / `40×40px` (móvil) | Fondo `--color-primario-suave`, `border-radius: 12px`, icono `icon/pause` (`22×22` desktop / `20×20` móvil) |
+| Componente         | Node ID           | Clases CSS            | Medidas base                            | Estilo                                                                                                                          |
+| ------------------ | ----------------- | --------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `Botón/Primario`   | `2:33`            | `.btn .btn-primary`   | `h: 52px`, `w: 240px` (o `.btn--block`) | Fondo `--color-primario`, texto `--color-blanco`, `Inter` `16px` `600`, `border-radius: 14px`                                   |
+| `Botón/Secundario` | `2:35`            | `.btn .btn-secondary` | `h: 52px`, `w: 240px` (o `.btn--block`) | Fondo `--color-superficie`, borde `1px solid --color-linea`, texto `--color-texto`, `Inter` `16px` `600`, `border-radius: 14px` |
+| `Pausa`            | `2:293` / `2:793` | `.btn-pause`          | `44×44px` (desktop) / `40×40px` (móvil) | Fondo `--color-primario-suave`, `border-radius: 12px`, icono `icon/pause` (`22×22` desktop / `20×20` móvil)                     |
 
 ---
 
@@ -51,13 +51,14 @@ Componente maestro de `62×62px` en partida de escritorio (`56×56px` en preview
 - **Altura**: `72px` (`padding: 16px 48px`), fondo `--color-superficie`.
 - **Logo (`.brand`)**: cuadrado `.brand-mark` (`36×36px`, `border-radius: 10px`, fondo `--color-primario`, dígito `"9"` en `Space Grotesk` `20px` `700` blanco) + texto `"Sudoku"` (`Inter` `20px` `700`, `--color-texto`), separados por `10px`.
 - **Navegación (`.topbar-nav`)**: enlaces `"Jugar"`, `"Reto diario"`, `"Estadísticas"`, `"Cómo jugar"` (`gap: 32px`, `Inter` `14px`). El enlace activo usa `.is-active` (`600`, `--color-primario`); los demás usan `500` y `--color-suave`.
-- **Menú de cuenta (`.account-menu`)**: botón circular `40×40px` con icono de usuario y menú desplegable con `"Iniciar sesión"` y `"Registrarse"`. Se cierra al elegir una opción, hacer clic fuera o pulsar `Escape`; las selecciones se emiten como eventos para conectarlas al flujo de autenticación.
+- **Menú de cuenta (`.account-menu`)**: botón circular `40×40px` con icono de usuario y menú desplegable con `"Iniciar sesión"` y `"Registrarse"`. Se cierra al elegir una opción, hacer clic fuera o pulsar `Escape`. `"Registrarse"` abre un formulario conectado a Supabase; `"Iniciar sesión"` queda expuesto como evento para conectar su flujo.
 
 ---
 
 ## 5. `Dificultad` (Node `2:58` en `01 · Inicio`)
 
 Lista vertical de 4 tarjetas (`.difficulty-list`, `gap: 10px`, ancho `480px`):
+
 - **Fácil**: `40 pistas · ~5 min`
 - **Medio** (seleccionada por defecto): `32 pistas · ~10 min`
 - **Difícil**: `26 pistas · ~20 min`

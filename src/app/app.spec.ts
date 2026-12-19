@@ -26,6 +26,20 @@ describe('App', () => {
     expect(compiled.querySelector('.text-brand')?.textContent?.trim()).toBe('Sudoku');
   });
 
+  it('should open the Supabase sign-up form from the account menu', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLButtonElement>('.account-trigger')?.click();
+    await fixture.whenStable();
+    compiled.querySelector<HTMLButtonElement>('[role="menuitem"]:nth-child(2)')?.click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-sign-up-dialog [role="dialog"]')).toBeTruthy();
+    expect(compiled.querySelector('#signup-email')).toBeTruthy();
+  });
+
   it('should enter the game view after selecting difficulty and clicking "Jugar partida", and return on "Nueva partida"', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -63,9 +77,7 @@ describe('App', () => {
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const navLinks = Array.from(
-      compiled.querySelectorAll<HTMLButtonElement>('.topbar-nav-link'),
-    );
+    const navLinks = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.topbar-nav-link'));
 
     navLinks[3].click();
     await fixture.whenStable();

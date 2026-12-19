@@ -1,0 +1,90 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <section
+    class="modal-card signup-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="signup-heading"
+    (click)="$event.stopPropagation()"
+  >
+    <button type="button" class="signup-close" aria-label="Cerrar registro" (click)="close.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+
+    <div class="signup-heading">
+      <span class="signup-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h12.2a5.8 5.8 0 0 1-.2-1.5c0-1.74.77-3.3 1.99-4.36A13 13 0 0 0 12 14Zm7 0v3h-3v2h3v3h2v-3h3v-2h-3v-3h-2Z"
+          />
+        </svg>
+      </span>
+      <h1 id="signup-heading" class="text-modal-title">Crear cuenta</h1>
+      <p class="text-modal-subtitle">Regístrate para guardar tu progreso.</p>
+    </div>
+
+    @if (successMessage()) {
+      <div class="signup-message signup-message--success" role="status">
+        <p>{{ successMessage() }}</p>
+        <button type="button" class="btn btn-primary btn--block" (click)="close.emit()">
+          Listo
+        </button>
+      </div>
+    } @else {
+      <form class="signup-form" #signupForm="ngForm" (ngSubmit)="register()">
+        <label for="signup-email">Correo electrónico</label>
+        <input
+          id="signup-email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          placeholder="tu@correo.com"
+          required
+          [(ngModel)]="email"
+          (ngModelChange)="clearMessages()"
+        />
+
+        <label for="signup-password">Contraseña</label>
+        <input
+          id="signup-password"
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          placeholder="Mínimo 6 caracteres"
+          minlength="6"
+          required
+          [(ngModel)]="password"
+          (ngModelChange)="clearMessages()"
+        />
+
+        <label for="signup-confirm-password">Confirmar contraseña</label>
+        <input
+          id="signup-confirm-password"
+          type="password"
+          name="confirmPassword"
+          autocomplete="new-password"
+          placeholder="Repite tu contraseña"
+          minlength="6"
+          required
+          [(ngModel)]="confirmPassword"
+          (ngModelChange)="clearMessages()"
+        />
+
+        @if (errorMessage()) {
+          <p class="signup-message signup-message--error" role="alert">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          class="btn btn-primary btn--block"
+          [disabled]="isSubmitting() || signupForm.invalid"
+        >
+          {{ isSubmitting() ? 'Creando cuenta…' : 'Registrarse' }}
+        </button>
+      </form>
+    }
+  </section>
+</div>
