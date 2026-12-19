@@ -25,4 +25,36 @@ describe('App', () => {
     expect(compiled.querySelector('app-start-game .home-layout')).toBeTruthy();
     expect(compiled.querySelector('.text-brand')?.textContent?.trim()).toBe('Sudoku');
   });
+
+  it('should enter the game view after selecting difficulty and clicking "Jugar partida", and return on "Nueva partida"', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const difficultyOptions = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('.difficulty-option'),
+    );
+    difficultyOptions[3].click(); // Experto
+    await fixture.whenStable();
+
+    compiled.querySelector<HTMLButtonElement>('app-start-game .btn-primary')?.click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-start-game')).toBeNull();
+    expect(compiled.querySelector('app-game-view .game-layout')).toBeTruthy();
+    expect(compiled.querySelector('[data-testid="difficulty-label"]')?.textContent?.trim()).toBe(
+      'Experto',
+    );
+
+    compiled
+      .querySelector<HTMLButtonElement>('app-game-view .game-controls .btn-secondary')
+      ?.click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-game-view')).toBeNull();
+    expect(compiled.querySelector('app-start-game .home-layout')).toBeTruthy();
+    expect(compiled.querySelector('app-start-game .btn-secondary')?.textContent?.trim()).toContain(
+      'Continuar partida',
+    );
+  });
 });

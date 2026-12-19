@@ -1,0 +1,132 @@
+<section class="game-layout" aria-label="Partida de Sudoku">
+  <!-- Barra de métricas compacta para móvil (04 · Partida móvil) -->
+  <div class="stat-bar-mobile">
+    <div class="stat-item">
+      <span class="text-stat-label">Tiempo</span>
+      <span class="text-stat-value" data-testid="timer-mobile">{{ formattedTime() }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="text-stat-label">Dificultad</span>
+      <span class="text-stat-value">{{ difficultyInfo().label }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="text-stat-label">Errores</span>
+      <span class="text-stat-value">0 / 3</span>
+    </div>
+  </div>
+
+  <!-- Panel lateral izquierdo de escritorio (02 · Partida) -->
+  <aside class="surface-card stat-panel" aria-label="Información de la partida">
+    <div class="stat-panel__header">
+      <div class="stat-item">
+        <span class="text-stat-label">Tiempo</span>
+        <span class="text-stat-value" data-testid="timer-desktop">{{ formattedTime() }}</span>
+      </div>
+
+      <button type="button" class="btn-pause" aria-label="Pausa (próximamente)" disabled>
+        <img src="icons/pause.svg" alt="" width="22" height="22" />
+      </button>
+    </div>
+
+    <div class="stat-item">
+      <span class="text-stat-label">Dificultad</span>
+      <span class="text-stat-value" data-testid="difficulty-label">
+        {{ difficultyInfo().label }}
+      </span>
+    </div>
+
+    <div class="stat-item">
+      <span class="text-stat-label">Errores</span>
+      <span class="text-stat-value">0 / 3</span>
+    </div>
+
+    <div class="stat-item">
+      <span class="text-stat-label">Puntos</span>
+      <span class="text-stat-value">0</span>
+    </div>
+
+    <span class="text-stat-label">
+      Progreso · {{ difficultyInfo().clues }} de 81
+    </span>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Progreso del tablero"
+      [attr.aria-valuenow]="difficultyInfo().clues"
+      aria-valuemin="0"
+      aria-valuemax="81"
+    >
+      <div class="progress-fill" [style.width.%]="progressPercent()"></div>
+    </div>
+  </aside>
+
+  <!-- Tablero central 9×9 (sin interacción por el momento) -->
+  <div class="sudoku-board" role="grid" aria-label="Tablero de Sudoku">
+    @for (box of previewBoxes; track $index) {
+      <div class="sudoku-box" role="rowgroup">
+        @for (cell of box; track cell.id) {
+          <div [class]="cellClasses(cell)" role="gridcell">
+            @if (cell.state === 'notes') {
+              <div class="sudoku-notes-grid">
+                @for (digit of noteDigits; track digit) {
+                  <span>{{ hasNote(cell, digit) ? digit : '' }}</span>
+                }
+              </div>
+            } @else if (cell.value !== null) {
+              {{ cell.value }}
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Controles derechos: herramientas, teclado numérico seleccionable y nueva partida -->
+  <div class="game-controls">
+    <div class="tools-row" aria-label="Herramientas de juego">
+      <button type="button" class="tool-btn" disabled>
+        <img class="tool-btn__icon" src="icons/undo.svg" alt="" width="22" height="22" />
+        <span>Deshacer</span>
+      </button>
+
+      <button type="button" class="tool-btn" disabled>
+        <img class="tool-btn__icon" src="icons/erase.svg" alt="" width="22" height="22" />
+        <span>Borrar</span>
+      </button>
+
+      <button type="button" class="tool-btn" disabled>
+        <img class="tool-btn__icon" src="icons/pencil.svg" alt="" width="22" height="22" />
+        <span>Notas</span>
+      </button>
+
+      <button type="button" class="tool-btn" disabled>
+        <img class="tool-btn__icon" src="icons/bulb.svg" alt="" width="22" height="22" />
+        <span>Pista · 3</span>
+      </button>
+    </div>
+
+    <div class="numpad" role="group" aria-label="Selector de números">
+      @for (item of keypadDigits; track item.digit) {
+        <button
+          type="button"
+          class="numpad-key"
+          [class.is-selected]="selectedNumber() === item.digit"
+          [attr.aria-pressed]="selectedNumber() === item.digit"
+          (click)="selectNumber(item.digit)"
+        >
+          <span class="numpad-key__number">{{ item.digit }}</span>
+          <span class="numpad-key__remaining">quedan {{ item.remaining }}</span>
+        </button>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-secondary btn--block"
+      (click)="onNewGameClick()"
+    >
+      Nueva partida
+    </button>
+  </div>
+</section>

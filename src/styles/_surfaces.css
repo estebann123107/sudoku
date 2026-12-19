@@ -129,10 +129,11 @@
 }
 
 .game-layout {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-12);
+  gap: clamp(20px, 3.2vw, var(--space-12));
 }
 
 /* --------------------------------------------------------------------------

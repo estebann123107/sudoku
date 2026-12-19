@@ -211,6 +211,11 @@
   border-color: var(--color-igual);
 }
 
+.numpad-key.is-selected {
+  background-color: var(--color-primario-suave);
+  border: var(--border-active);
+}
+
 .numpad-key:active:not(:disabled) {
   transform: translateY(1px);
 }

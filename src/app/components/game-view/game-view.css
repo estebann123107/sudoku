@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.stat-bar-mobile {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .sudoku-board {
+    width: min(
+      100%,
+      42vw,
+      var(--board-size-desktop),
+      calc(100dvh - var(--topbar-height) - var(--space-12))
+    );
+  }
+}
+
+@media (max-width: 767px) {
+  .stat-panel {
+    display: none;
+  }
+
+  .stat-bar-mobile {
+    display: flex;
+  }
+}

@@ -1,12 +1,20 @@
 <div class="app-shell">
-  <app-navbar [(activeSection)]="activeSection" [(language)]="language" />
+  <app-navbar
+    [(activeSection)]="activeSection"
+    [(language)]="language"
+    (brandClick)="onBackToStart()"
+  />
 
   <main class="page-content">
     @if (activeSection() === 'jugar') {
-      <app-start-game
-        (newGame)="onGameReady($event)"
-        (continueGame)="onGameReady($event)"
-      />
+      @if (currentSession(); as session) {
+        <app-game-view [session]="session" (backToStart)="onBackToStart()" />
+      } @else {
+        <app-start-game
+          (newGame)="onGameReady($event)"
+          (continueGame)="onGameReady($event)"
+        />
+      }
     }
     <router-outlet />
   </main>
