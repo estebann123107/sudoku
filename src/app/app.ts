@@ -3,11 +3,12 @@ import { RouterOutlet } from '@angular/router';
 import { GameView } from './components/game-view/game-view';
 import { Navbar, type LanguageCode, type NavSection } from './components/navbar/navbar';
 import { StartGame } from './components/start-game/start-game';
+import { HowToPlay } from './components/how-to-play/how-to-play';
 import type { SavedGameSession } from './models/sudoku.models';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, StartGame, GameView],
+  imports: [RouterOutlet, Navbar, StartGame, GameView, HowToPlay],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

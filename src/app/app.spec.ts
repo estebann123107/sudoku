@@ -57,4 +57,22 @@ describe('App', () => {
       'Continuar partida',
     );
   });
+
+  it('should render the how-to-play section from the navbar', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const navLinks = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('.topbar-nav-link'),
+    );
+
+    navLinks[3].click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-how-to-play')).toBeTruthy();
+    expect(
+      compiled.querySelector('app-how-to-play #how-to-play-heading')?.textContent?.trim(),
+    ).toBe('Cómo jugar Sudoku');
+  });
 });

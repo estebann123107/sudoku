@@ -1,0 +1,235 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.how-to-play {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.how-to-play__header {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.how-to-play__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.rule-card {
+  min-height: 320px;
+  padding: var(--space-6);
+  border: var(--border-thin);
+  border-radius: var(--radius-2xl);
+  background: var(--color-superficie);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.rule-card--featured {
+  grid-column: 1 / -1;
+  min-height: 230px;
+  flex-direction: row;
+  background: var(--color-primario-suave);
+  border-color: var(--color-igual);
+}
+
+.rule-card__copy {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rule-card__copy h2,
+.play-steps h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-texto);
+}
+
+.rule-card__copy p,
+.play-steps li p {
+  color: var(--color-suave);
+  font-size: var(--text-base-sm);
+  line-height: 1.55;
+}
+
+.rule-card__number {
+  color: var(--color-primario);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.objective-board {
+  width: 180px;
+  height: 180px;
+  padding: 6px;
+  background: var(--color-linea-fuerte);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.objective-board span {
+  display: grid;
+  place-items: center;
+  background: var(--color-superficie);
+  color: var(--color-primario);
+  font-family: var(--font-display);
+  font-size: var(--text-cell-preview);
+  font-weight: var(--font-weight-bold);
+}
+
+.objective-board__cell--accent {
+  background: var(--color-igual) !important;
+  color: var(--color-texto) !important;
+}
+
+.guide-demo {
+  width: 180px;
+  height: 180px;
+  display: grid;
+  background: var(--color-linea-fuerte);
+  border: 3px solid var(--color-linea-fuerte);
+  border-radius: var(--radius-md);
+  gap: 1px;
+  overflow: hidden;
+}
+
+.guide-demo--row {
+  grid-template-columns: repeat(9, 1fr);
+  height: 44px;
+  width: 220px;
+}
+
+.guide-demo--column {
+  grid-template-rows: repeat(9, 1fr);
+  width: 44px;
+  height: 220px;
+}
+
+.guide-demo--box {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 180px;
+  height: 180px;
+}
+
+.guide-demo span {
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-superficie);
+  display: grid;
+  place-items: center;
+  color: var(--color-texto);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.guide-demo__highlight {
+  background: var(--color-primario-suave) !important;
+  color: var(--color-primario) !important;
+}
+
+.play-steps {
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--color-superficie);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.play-steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.play-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.play-steps li span {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-primario);
+  color: var(--color-blanco);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 900px) {
+  .how-to-play__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rule-card--featured {
+    grid-column: 1 / -1;
+  }
+
+  .rule-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .play-steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .how-to-play {
+    gap: var(--space-6);
+  }
+
+  .how-to-play__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-card--featured,
+  .rule-card:last-child {
+    grid-column: auto;
+  }
+
+  .rule-card--featured {
+    flex-direction: column;
+  }
+
+  .objective-board {
+    width: 160px;
+    height: 160px;
+  }
+
+  .rule-card {
+    min-height: 280px;
+  }
+
+  .play-steps ol {
+    grid-template-columns: 1fr;
+  }
+}
