@@ -79,7 +79,7 @@
   color: var(--color-primario);
 }
 
-.badge-lang {
+.account-trigger {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
@@ -94,8 +94,14 @@
   transition: background-color var(--transition-fast);
 }
 
-.badge-lang:hover {
+.account-trigger:hover {
   background-color: var(--color-igual);
+}
+
+.account-trigger svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
 }
 
 /* --------------------------------------------------------------------------

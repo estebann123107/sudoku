@@ -45,16 +45,38 @@ describe('Navbar', () => {
     expect(navLinks[1].getAttribute('aria-current')).toBe('page');
   });
 
-  it('should toggle language badge between ES and EN', async () => {
+  it('should open the account menu and expose login and registration options', async () => {
     const fixture = TestBed.createComponent(Navbar);
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const langButton = compiled.querySelector<HTMLButtonElement>('.badge-lang');
-    expect(langButton?.textContent?.trim()).toBe('ES');
+    const accountButton = compiled.querySelector<HTMLButtonElement>('.account-trigger');
+    expect(accountButton?.getAttribute('aria-expanded')).toBe('false');
 
-    langButton?.click();
+    accountButton?.click();
     await fixture.whenStable();
-    expect(langButton?.textContent?.trim()).toBe('EN');
+
+    expect(accountButton?.getAttribute('aria-expanded')).toBe('true');
+    expect(
+      Array.from(compiled.querySelectorAll('[role="menuitem"]')).map((item) =>
+        item.textContent?.trim(),
+      ),
+    ).toEqual(['Iniciar sesión', 'Registrarse']);
+  });
+
+  it('should emit the selected account action and close the menu', async () => {
+    const fixture = TestBed.createComponent(Navbar);
+    await fixture.whenStable();
+    const actions: string[] = [];
+    fixture.componentInstance.accountAction.subscribe((action) => actions.push(action));
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLButtonElement>('.account-trigger')?.click();
+    await fixture.whenStable();
+    compiled.querySelector<HTMLButtonElement>('[role="menuitem"]')?.click();
+    await fixture.whenStable();
+
+    expect(actions).toEqual(['login']);
+    expect(compiled.querySelector('.account-menu__options')).toBeNull();
   });
 });

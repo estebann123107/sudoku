@@ -51,7 +51,7 @@ Componente maestro de `62×62px` en partida de escritorio (`56×56px` en preview
 - **Altura**: `72px` (`padding: 16px 48px`), fondo `--color-superficie`.
 - **Logo (`.brand`)**: cuadrado `.brand-mark` (`36×36px`, `border-radius: 10px`, fondo `--color-primario`, dígito `"9"` en `Space Grotesk` `20px` `700` blanco) + texto `"Sudoku"` (`Inter` `20px` `700`, `--color-texto`), separados por `10px`.
 - **Navegación (`.topbar-nav`)**: enlaces `"Jugar"`, `"Reto diario"`, `"Estadísticas"`, `"Cómo jugar"` (`gap: 32px`, `Inter` `14px`). El enlace activo usa `.is-active` (`600`, `--color-primario`); los demás usan `500` y `--color-suave`.
-- **Selector de idioma (`.badge-lang`)**: círculo `40×40px`, fondo `--color-primario-suave`, texto `"ES"` (`Inter` `13px` `600`, `--color-primario`).
+- **Menú de cuenta (`.account-menu`)**: botón circular `40×40px` con icono de usuario y menú desplegable con `"Iniciar sesión"` y `"Registrarse"`. Se cierra al elegir una opción, hacer clic fuera o pulsar `Escape`; las selecciones se emiten como eventos para conectarlas al flujo de autenticación.
 
 ---
 

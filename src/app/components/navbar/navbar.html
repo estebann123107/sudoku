@@ -24,13 +24,33 @@
       }
     </nav>
 
-    <button
-      type="button"
-      class="badge-lang"
-      [attr.aria-label]="'Cambiar idioma, actual ' + language()"
-      (click)="toggleLanguage()"
-    >
-      {{ language() }}
-    </button>
+    <div class="account-menu" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="account-trigger"
+        aria-label="Abrir opciones de cuenta"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="accountMenuOpen()"
+        aria-controls="account-menu-options"
+        (click)="toggleAccountMenu()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"
+          />
+        </svg>
+      </button>
+
+      @if (accountMenuOpen()) {
+        <div class="account-menu__options" id="account-menu-options" role="menu" aria-label="Opciones de cuenta">
+          <button type="button" role="menuitem" (click)="selectAccountAction('login')">
+            Iniciar sesión
+          </button>
+          <button type="button" role="menuitem" (click)="selectAccountAction('register')">
+            Registrarse
+          </button>
+        </div>
+      }
+    </div>
   </div>
 </header>

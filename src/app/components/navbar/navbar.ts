@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, model, output, signal } from '@angular/core';
 
 export type NavSection = 'jugar' | 'reto-diario' | 'estadisticas' | 'como-jugar';
-export type LanguageCode = 'ES' | 'EN';
+export type AccountAction = 'login' | 'register';
 
 export interface NavItem {
   readonly id: NavSection;
@@ -27,18 +27,33 @@ export class Navbar {
   /** Sección activa en la barra de navegación. */
   readonly activeSection = model<NavSection>('jugar');
 
-  /** Código de idioma mostrado en el selector circular. */
-  readonly language = model<LanguageCode>('ES');
+  readonly accountMenuOpen = signal(false);
 
   /** Se emite al hacer clic en el logotipo para volver al inicio. */
   readonly brandClick = output<void>();
+  readonly accountAction = output<AccountAction>();
 
   selectSection(section: NavSection): void {
     this.activeSection.set(section);
   }
 
-  toggleLanguage(): void {
-    this.language.update((current) => (current === 'ES' ? 'EN' : 'ES'));
+  toggleAccountMenu(): void {
+    this.accountMenuOpen.update((open) => !open);
+  }
+
+  selectAccountAction(action: AccountAction): void {
+    this.accountMenuOpen.set(false);
+    this.accountAction.emit(action);
+  }
+
+  @HostListener('document:click')
+  closeAccountMenu(): void {
+    this.accountMenuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.accountMenuOpen.set(false);
   }
 
   onBrandClick(): void {
